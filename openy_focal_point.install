@@ -1,6 +1,11 @@
 <?php
 
 /**
+ * @file
+ * Install and update hooks of the Open Y focal point module.
+ */
+
+/**
  * Implements hook_install().
  *
  * Set the configuration if it is missing.

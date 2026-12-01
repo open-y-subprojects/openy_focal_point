@@ -18,10 +18,10 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Validator\Exception\InvalidArgumentException;
 
 /**
- * Class OpenYFocalPointPreviewController. We display only styles that are
- * going to be used by the formatter instead of all styles that use focal_point.
+ * Serves the focal point preview with the image styles of the formatter only.
  *
- * @package Drupal\focal_point\Controller
+ * Only the styles that the formatter uses are displayed, not all styles that
+ * use focal_point.
  */
 class OpenYFocalPointPreviewController extends FocalPointPreviewController {
 
@@ -34,6 +34,7 @@ class OpenYFocalPointPreviewController extends FocalPointPreviewController {
 
   /**
    * {@inheritdoc}
+   *
    * @param \Drupal\Core\Image\ImageFactory $image_factory
    *   The image_factory parameter.
    * @param \Symfony\Component\HttpFoundation\RequestStack $request_stack
@@ -53,7 +54,7 @@ class OpenYFocalPointPreviewController extends FocalPointPreviewController {
     LoggerChannelFactoryInterface $logger,
     ImageEffectManager $imageEffectManager,
     EntityStorageInterface $fileStorage,
-    RendererInterface $renderer
+    RendererInterface $renderer,
   ) {
     parent::__construct($image_factory, $request_stack, $logger, $imageEffectManager, $fileStorage);
     $this->renderer = $renderer;
@@ -73,6 +74,9 @@ class OpenYFocalPointPreviewController extends FocalPointPreviewController {
     );
   }
 
+  /**
+   * Loads the image style named in the request for the focal point preview.
+   */
   public function getFocalPointImageStyle() {
     $style = $this->request->query->get('image_style');
     return $this->entityTypeManager()->getStorage('image_style')->load($style);

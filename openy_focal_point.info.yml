@@ -6,3 +6,4 @@ core_version_requirement: ^10 || ^11 || ^12
 dependencies:
   - image_widget_crop:image_widget_crop
   - svg_image:svg_image
+upgrade_tool_tracked: true

@@ -113,8 +113,10 @@ class OpenYFocalPointEditForm extends FormBase {
       }
     }
     if ($crop_type && Crop::cropExists($file->getFileUri(), $crop_type)) {
+      // phpcs:ignore DrupalPractice.Objects.GlobalDrupal.GlobalDrupal -- the form #process callback is static, it gets no services
       \Drupal::messenger()->addWarning('There is manual crop set for this image. It overrides focal point settings');
       $status_messages = ['#type' => 'status_messages'];
+      // phpcs:ignore DrupalPractice.Objects.GlobalDrupal.GlobalDrupal -- the form #process callback is static, it gets no services
       $messages_html = \Drupal::service('renderer')->renderRoot($status_messages);
       $form['manual_crop_exists'] = [
         '#markup' => $messages_html,
@@ -123,7 +125,7 @@ class OpenYFocalPointEditForm extends FormBase {
 
     // We will display "Focal point updated" message here.
     $form['messages'] = [
-      '#markup' => '<div id="focal-point-dialog-messages"></div>'
+      '#markup' => '<div id="focal-point-dialog-messages"></div>',
     ];
 
     // From FocalPointImageWidget::createFocalPointField().
@@ -156,7 +158,7 @@ class OpenYFocalPointEditForm extends FormBase {
       '#theme' => 'image_style',
       '#width' => $width,
       '#height' => $height,
-      // @TODO: Avoid hardcoded style name. It comes from field settings.
+      // @todo Avoid hardcoded style name. It comes from field settings.
       '#style_name' => 'thumbnail_focal_point',
       '#uri' => $file->getFileUri(),
     ];
@@ -198,7 +200,7 @@ class OpenYFocalPointEditForm extends FormBase {
 
     $form['#attached']['library'][] = 'openy_focal_point/openy_focal_point';
 
-    // @TODO: fix problem with form is outdated.
+    // @todo fix problem with form is outdated.
     $form['#token'] = FALSE;
 
     return $form;
@@ -222,7 +224,7 @@ class OpenYFocalPointEditForm extends FormBase {
       $crop = $focal_point_manager->getCropEntity($file, $crop_type);
     }
 
-    list($x, $y) = explode(',', $form_state->getValue('focal_point'));
+    [$x, $y] = explode(',', $form_state->getValue('focal_point'));
     $image = \Drupal::service('image.factory')->get($file->getFileUri());
     $width = $image->getWidth();
     $height = $image->getHeight();

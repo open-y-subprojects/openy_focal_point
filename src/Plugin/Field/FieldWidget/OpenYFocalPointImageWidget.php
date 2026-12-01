@@ -9,13 +9,11 @@ use Drupal\focal_point\Plugin\Field\FieldWidget\FocalPointImageWidget;
 use Drupal\Core\Url;
 
 /**
- * The difference with FocalPointImageWidget is in createPreviewLink() method
+ * Plugin implementation of the 'openy_image_focal_point' widget.
+ *
+ * The difference with FocalPointImageWidget is in createPreviewLink() method:
  * we use our custom route for Preview and pass image styles to be used in
  * preview dialog.
- */
-
-/**
- * Plugin implementation of the 'openy_image_focal_point' widget.
  *
  * @FieldWidget(
  *   id = "openy_image_focal_point",
@@ -150,16 +148,18 @@ class OpenYFocalPointImageWidget extends FocalPointImageWidget {
   }
 
   /**
-   * Loads the entity view display entity and prepare list of all image styles
-   * used (to be passed with preview link).
+   * Adds the image styles of the field to the preview link.
+   *
+   * Loads the entity view display entity and prepares the list of all image
+   * styles used, to be passed with the preview link.
    */
   public static function process($element, FormStateInterface $form_state, $form) {
     $element = parent::process($element, $form_state, $form);
-    
+
     $paragraph_type = \Drupal::request()->query->get('paragraph_type');
     $field_name = \Drupal::request()->query->get('field_name');
 
-    // Return default Focal Point behavior if no paragraph type or field in query params.
+    // Focal Point default when the query has no paragraph type or field.
     if (!$paragraph_type || !$field_name) {
       return $element;
     }
@@ -178,7 +178,7 @@ class OpenYFocalPointImageWidget extends FocalPointImageWidget {
       $element_selectors = [
         'focal_point' => 'focal-point-' . implode('-', $element['#parents']),
       ];
-      $default_focal_point_value = isset($item['focal_point']) ? $item['focal_point'] : $element['#focal_point']['offsets'];
+      $default_focal_point_value = $item['focal_point'] ?? $element['#focal_point']['offsets'];
 
       $display_storage = \Drupal::entityTypeManager()->getStorage('entity_view_display');
       // We are assuming that only default view mode is used for paragraph

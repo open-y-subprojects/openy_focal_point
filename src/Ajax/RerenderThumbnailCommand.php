@@ -23,8 +23,6 @@ class RerenderThumbnailCommand implements CommandInterface {
    *
    * @param string $selector
    *   A CSS selector string of the dialog to close.
-   * @param bool $persist
-   *   (optional) Whether to persist the dialog in the DOM or not.
    */
   public function __construct($selector) {
     $this->selector = $selector;
