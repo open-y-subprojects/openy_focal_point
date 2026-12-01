@@ -2,7 +2,6 @@
 
 namespace Drupal\openy_focal_point\Plugin\ImageEffect;
 
-use Drupal\focal_point\FocalPointEffectBase;
 use Drupal\Core\Image\ImageInterface;
 use Drupal\focal_point\Plugin\ImageEffect\FocalPointScaleAndCropImageEffect;
 

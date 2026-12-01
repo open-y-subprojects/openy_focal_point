@@ -1,7 +1,9 @@
 openy_focal_point:
-  version: 0.1
+  version: 0.2
   js:
       js/openy_focal_point.js: {}
+  dependencies:
+    - core/drupal
   css:
     theme:
       css/openy_focal_point.css: {}

@@ -63,7 +63,7 @@ class OpenYFocalPointCropForm extends FormBase {
       '#theme' => 'openy_focal_point_preview',
       '#data' => [
         'derivative_images' => $derivative_images,
-      ]
+      ],
     ];
 
     // We assume that the last effect is a manual crop.
@@ -115,7 +115,7 @@ class OpenYFocalPointCropForm extends FormBase {
 
     $form['#attached']['library'][] = 'openy_focal_point/openy_focal_point';
 
-    // @TODO: fix problem with form is outdated.
+    // @todo fix problem with form is outdated.
     $form['#token'] = FALSE;
 
     return $form;

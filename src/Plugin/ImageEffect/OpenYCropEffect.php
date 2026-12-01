@@ -2,18 +2,8 @@
 
 namespace Drupal\openy_focal_point\Plugin\ImageEffect;
 
-use Drupal\Core\Config\Entity\ConfigEntityStorageInterface;
-use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Image\ImageFactory;
 use Drupal\Core\Image\ImageInterface;
-use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
-use Drupal\crop\CropInterface;
-use Drupal\crop\CropStorageInterface;
-use Drupal\crop\Entity\Crop;
 use Drupal\crop\Plugin\ImageEffect\CropEffect;
-use Drupal\image\ConfigurableImageEffectBase;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Crops an image resource.
@@ -25,7 +15,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * )
  */
 class OpenYCropEffect extends CropEffect {
-
 
   /**
    * {@inheritdoc}
@@ -58,6 +47,5 @@ class OpenYCropEffect extends CropEffect {
 
     return TRUE;
   }
-
 
 }
